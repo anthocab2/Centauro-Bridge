@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-26T11:38:16.868595+00:00",
+  "active": [],
+  "processes": [
+    {
+      "pid": 2741,
+      "argv": [
+        "/mnt/c/Users/antho/Documents/Codex/2026-10-22/aq/outputs/Centauro-Bridge/.venv/bin/python",
+        "-B",
+        "/mnt/c/Users/antho/Documents/Codex/2026-10-22/aq/outputs/Centauro-Bridge/scripts/start_dashboard.py",
+        "--port",
+        "8504",
+        "--state-dir",
+        "/mnt/c/Users/antho/AppData/Local/CentauroBridge"
+      ]
+    },
+    {
+      "pid": 2748,
+      "argv": [
+        "/mnt/c/Users/antho/Documents/Codex/2026-10-22/aq/outputs/Centauro-Bridge/.venv/bin/python",
+        "-m",
+        "streamlit",
+        "run",
+        "/mnt/c/Users/antho/Documents/Codex/2026-10-22/aq/outputs/Centauro-Bridge/dashboard.py",
+        "--server.address",
+        "127.0.0.1",
+        "--server.port",
+        "8504",
+        "--server.fileWatcherType",
+        "none",
+        "--",
+        "--state-dir",
+        "/mnt/c/Users/antho/AppData/Local/CentauroBridge"
+      ]
+    }
+  ],
+  "stopped_pid": 2748
+}

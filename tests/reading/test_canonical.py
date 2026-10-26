@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 
 import mongomock
 import pytest
-from bson import ObjectId
+from bson import BSON, Int64, ObjectId
 
 from centauro_atlas_bridge.application.models import Profile, Request
 from centauro_atlas_bridge.ingestion.identity import (
@@ -134,6 +134,19 @@ def test_multiple_chunks_sorted_counted_with_provenance():
     assert len(dataset.captures[0].document_ids) == 2
     assert dataset.captures[0].captured_at
     assert job["result"]["bar_count"] is None
+
+
+def test_bson_roundtrip_preserves_valid_integer_ohlcv():
+    record = {key: Int64(value) for key, value in (row() | {"v": 2**40}).items()}
+    profile, job, run, ledgers, docs = evidence([[[record]]])
+    stored_docs = [BSON.encode(document).decode() for document in docs]
+    assert isinstance(stored_docs[0]["payload"]["results"][0]["t"], Int64)
+
+    dataset = reconstruct(profile, job, run, ledgers, stored_docs)
+
+    assert dataset.bar_count == 1
+    assert dataset.bars[0].timestamp == datetime(2025, 1, 2, 14, 30, tzinfo=UTC)
+    assert dataset.bars[0].volume == 2**40
 
 
 def test_noncanonical_capture_excluded_even_when_supplied():

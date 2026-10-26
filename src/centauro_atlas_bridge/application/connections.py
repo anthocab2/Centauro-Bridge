@@ -6,25 +6,26 @@ import httpx
 from pymongo import MongoClient
 from pymongo.server_api import ServerApi
 
-from .diagnostics import classify_error
+from .diagnostics import classify_error, diagnostic_stage
 from .models import Profile, Request
 
 
 def explicit_atlas_client(profile: Profile):
-    return MongoClient(
-        profile.mongodb_uri,
-        server_api=ServerApi("1"),
-        serverSelectionTimeoutMS=10000,
-        connectTimeoutMS=10000,
-        socketTimeoutMS=10000,
-        appname="centauro-bridge-reader",
-        tz_aware=True,
-    )
+    with diagnostic_stage("atlas_client_create"):
+        return MongoClient(
+            profile.mongodb_uri,
+            server_api=ServerApi("1"),
+            serverSelectionTimeoutMS=10000,
+            connectTimeoutMS=10000,
+            socketTimeoutMS=10000,
+            appname="centauro-bridge-reader",
+            tz_aware=True,
+        )
 
 
 def probe_atlas(profile: Profile) -> dict:
     try:
-        with explicit_atlas_client(profile) as client:
+        with diagnostic_stage("atlas_ping"), explicit_atlas_client(profile) as client:
             client.admin.command("ping")
         return {
             "status": "confirmed",
@@ -36,13 +37,18 @@ def probe_atlas(profile: Profile) -> dict:
         return {
             "status": "unknown",
             "scope": "atlas_ping",
+            "checked_at": datetime.now(UTC).isoformat(),
             "diagnostic": classify_error(error),
         }
 
 
 def probe_massive(profile: Profile, request: Request) -> dict:
     if request.start_date != request.end_date:
-        return {"status": "unknown", "diagnostic": {"code": "probe_range"}}
+        return {
+            "status": "unknown",
+            "diagnostic": {"code": "probe_range"},
+            "checked_at": datetime.now(UTC).isoformat(),
+        }
     try:
         response = httpx.get(
             f"https://api.massive.com/v2/aggs/ticker/{request.ticker}/range/1/day/"
@@ -63,12 +69,20 @@ def probe_massive(profile: Profile, request: Request) -> dict:
             or payload.get("status") != "OK"
             or not isinstance(payload.get("results"), list)
         ):
-            return {"status": "unknown", "diagnostic": {"code": "provider_response"}}
+            return {
+                "status": "unknown",
+                "diagnostic": {"code": "provider_response"},
+                "checked_at": datetime.now(UTC).isoformat(),
+            }
         count = payload.get("resultsCount")
         if count is not None and (
             type(count) is not int or count != len(payload["results"])
         ):
-            return {"status": "unknown", "diagnostic": {"code": "provider_response"}}
+            return {
+                "status": "unknown",
+                "diagnostic": {"code": "provider_response"},
+                "checked_at": datetime.now(UTC).isoformat(),
+            }
         return {
             "status": "confirmed",
             "scope": "daily_aggregates_probe",
@@ -80,6 +94,7 @@ def probe_massive(profile: Profile, request: Request) -> dict:
     except Exception as error:  # noqa: BLE001 -- no URL, headers or error body reaches UI
         return {
             "status": "unknown",
-            "diagnostic": classify_error(error),
+            "diagnostic": classify_error(error, stage="massive_probe"),
+            "checked_at": datetime.now(UTC).isoformat(),
             "exact_plan": "unknown",
         }

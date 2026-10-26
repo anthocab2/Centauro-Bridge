@@ -83,3 +83,20 @@ El dataset conserva solicitud, proveedor, ajuste, fingerprint, páginas, hashes,
 La integridad describe el snapshot que se abrió, no una garantía permanente sobre Atlas. Se detectan cambios de run/ledger durante la lectura, pero no se abre una transacción de snapshot distribuida. Una nueva pulsación de **Verificar y abrir datos** relee y verifica. Los filtros sólo actúan sobre el snapshot de sesión; el mismo DataFrame se entrega a tabla, velas y volumen. Una nueva lectura fallida elimina el snapshot anterior de la vista.
 
 El lector carga la extracción seleccionada en memoria. No hay paginación de la tabla desde Atlas, monitor continuo de cambios ni soporte para grandes volúmenes probado en servicios reales. La configuración del servidor enlaza a `127.0.0.1`, mantiene protecciones CORS/XSRF y desactiva telemetría. No hay autenticación ni despliegue multiusuario.
+
+## Identidad y presentación — HBT-CEN-002-UI
+
+El tema oscuro se configura en `.streamlit/config.toml` conservando servidor y seguridad. `dashboard/appearance.py` concentra estilos de presentación y carga del logo como recurso del paquete. `dashboard/app.py` mantiene acciones del core y reorganiza tarjetas, ayuda y procedencia. `price_chart(frame, kind)` permite velas o línea de cierres sobre el mismo DataFrame filtrado; la tabla y el volumen conservan esos valores. El lector y `DashboardSession` no cambian. Véase [identidad visual](visual-identity.md).
+
+
+## Expedientes persistentes — CB-RP-001
+
+`research/models.py` define identidades, contratos inmutables, validación y exportación técnica. `research/store.py` implementa CaseStore en el mismo `research.sqlite3` que Notebook; su esquema versionado v1 es aditivo y no cambia annotations ni jobs. `research/service.py` resuelve referencias exactas contra los trabajos del core y reutiliza el lector canónico sin modificarlo. `dashboard/cases.py` conecta formularios, asociación desde Mis datos y apertura verificada. `dashboard/app.py` añade la navegación y limpia el estado efímero de verificación al cambiar perfil/sección.
+
+El dato persistente es el expediente con metadatos; los snapshots y credenciales siguen siendo de sesión. `case_id` es independiente de las identidades del pipeline. Escrituras con revisión esperada y BEGIN IMMEDIATE evitan pérdidas silenciosas entre pestañas. Vincular verifica con el lector y vuelve a validar la revisión al guardar. Una referencia ausente se conserva con estado visible. Exportar omite todo texto libre, barras y configuración. La entrega CB-RP-001 no incluía Laboratorio; CB-RP-002 lo añade en la capa descrita a continuación, sin conectar Pegazu. Contratos, API y migración completos: [Expedientes](expedientes.md).
+
+## Laboratorio — CB-RP-002
+
+`research/analysis.py` define modelos inmutables, validación, compute puro, fingerprint determinista y exportaciones. `research/laboratory.py` coordina CaseService/lector canónico y AnalysisStore. `research/lab_demo.py` contiene únicamente fixtures sintéticas explícitas. `dashboard/laboratory.py` presenta el flujo calcular→revisar→guardar→reabrir y deriva gráfico/tabla de un único resultado. La navegación se integra en app.py y cases.py.
+
+CaseStore admite esquemas 1 y 2; AnalysisStore añade analysis_runs transaccionalmente en el primer guardado. Las revisiones optimistas se verifican antes/después de las lecturas y al guardar. Snapshot identifica los datos, analysis_fingerprint la especificación y analysis_run_id la ejecución. Histórico local no implica lectura actual. No hay dependencia de Pegazu ni cambios en motor/lector/perfiles. Véase [contratos y migración](laboratorio.md).

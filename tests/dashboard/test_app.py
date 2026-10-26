@@ -66,6 +66,7 @@ def field(at, label):
 
 
 def activate(at):
+    at.radio(key="section").set_value("Conexiones").run()
     field(at, "Credencial de Massive").input("secret-api-sentinel")
     field(at, "URI de MongoDB Atlas").input(
         "mongodb://user:secret-uri-sentinel@localhost"
@@ -110,8 +111,10 @@ def test_profile_is_explicit_session_only_and_password_inputs(ui):
 def test_reruns_refresh_and_duplicate_submission_do_not_start_again(ui):
     at, core = ui
     activate(at)
-    at.radio[0].set_value("Extracciones").run()
+    at.radio(key="section").set_value("Extracciones").run()
     at.run()
+    assert core.starts == 0
+    button(at, "Revisar solicitud").click().run()
     assert core.starts == 0
     button(at, "Iniciar extracción").click().run()
     assert not at.exception and not at.error
@@ -131,13 +134,17 @@ def test_reruns_refresh_and_duplicate_submission_do_not_start_again(ui):
 def test_browser_session_refresh_retains_job_in_existing_state(ui):
     at, core = ui
     activate(at)
-    at.radio[0].set_value("Extracciones").run()
+    at.radio(key="section").set_value("Extracciones").run()
+    button(at, "Revisar solicitud").click().run()
     button(at, "Iniciar extracción").click().run()
     fresh = AppTest.from_file(
         Path(__file__).resolve().parents[2] / "dashboard.py", default_timeout=15
     ).run()
-    fresh.radio[0].set_value("Extracciones").run()
-    assert fresh.selectbox[0].value == "job-1"
+    fresh.radio(key="section").set_value("Actividad").run()
+    assert (
+        next(e for e in fresh.selectbox if e.label == "Trabajo guardado").value
+        == "job-1"
+    )
     assert any("job-1" in item.value for item in fresh.caption)
     assert core.starts == 1
     assert fresh.session_state["dashboard_session"].profile is None
@@ -147,7 +154,8 @@ def test_unknown_start_requires_explicit_status_check_before_retry(ui):
     at, core = ui
     activate(at)
     core.unknown = True
-    at.radio[0].set_value("Extracciones").run()
+    at.radio(key="section").set_value("Extracciones").run()
+    button(at, "Revisar solicitud").click().run()
     button(at, "Iniciar extracción").click().run()
     assert core.starts == 1
     assert button(at, "Preparar otra solicitud").disabled
@@ -162,7 +170,7 @@ def test_unknown_start_requires_explicit_status_check_before_retry(ui):
 def test_demo_walkthrough_filters_one_dataset_without_jobs(ui):
     at, core = ui
     button(at, "Explorar datos de prueba").click().run()
-    assert at.radio[0].value == "Datos"
+    assert at.radio(key="section").value == "Datos"
     assert not at.error and not at.exception
     assert len(at.dataframe[0].value) == 10
     assert any("DATOS DE PRUEBA" in item.value for item in at.warning)
@@ -172,7 +180,46 @@ def test_demo_walkthrough_filters_one_dataset_without_jobs(ui):
         value for value in at.date_input if value.label == "Mostrar desde (UTC)"
     ).set_value("2026-10-05").run()
     assert len(at.dataframe[0].value) == 8
+    filtered = at.dataframe[0].value.copy()
+    at.radio(key="chart_kind").set_value("Línea").run()
+    assert at.dataframe[0].value.equals(filtered)
+    metrics = {value.label: value.value for value in at.metric}
+    assert metrics["Barras en la selección"] == "8"
+    assert metrics["Total de barras leídas"] == "10"
     assert core.starts == 0 and core.state.status() == []
+
+
+def test_demo_empty_interval_is_distinct_from_empty_extraction(ui):
+    from dataclasses import replace
+
+    at, core = ui
+    button(at, "Explorar datos de prueba").click().run()
+    next(
+        value for value in at.date_input if value.label == "Mostrar desde (UTC)"
+    ).set_value("2026-10-03")
+    next(
+        value for value in at.date_input if value.label == "Mostrar hasta (UTC)"
+    ).set_value("2026-10-04").run()
+    assert at.dataframe[0].value.empty
+    assert any("No hay barras en este intervalo" in value.value for value in at.info)
+    assert {value.label: value.value for value in at.metric}[
+        "Total de barras leídas"
+    ] == "10"
+    at.session_state["dataset"] = replace(at.session_state["dataset"], bars=())
+    at.run()
+    assert not at.dataframe and not at.exception
+    assert any("Extracción vacía válida" in value.value for value in at.info)
+    assert {value.label: value.value for value in at.metric}[
+        "Total de barras leídas"
+    ] == "0"
+    assert core.starts == 0
+
+
+def test_packaged_logo_is_independent_of_working_directory(tmp_path, monkeypatch):
+    from centauro_atlas_bridge.dashboard.appearance import logo_bytes
+
+    monkeypatch.chdir(tmp_path)
+    assert logo_bytes().startswith(b"\x89PNG\r\n\x1a\n")
 
 
 def test_active_job_prevents_profile_reconfiguration(ui, monkeypatch):
@@ -223,7 +270,7 @@ def test_saved_extraction_reads_only_on_request_and_clears_failed_snapshot(
         return dataset
 
     monkeypatch.setattr(app, "read_extraction", reader)
-    at.radio[0].set_value("Datos").run()
+    at.radio(key="section").set_value("Datos").run()
     assert not calls and not at.dataframe
     button(at, "Verificar y abrir datos").click().run()
     assert len(at.dataframe[0].value) == 10
@@ -233,3 +280,78 @@ def test_saved_extraction_reads_only_on_request_and_clears_failed_snapshot(
     assert len(calls) == 2 and not at.dataframe
     assert any("fragmento" in message.value for message in at.error)
     assert core.state.get(receipt["job_id"])["result"]["bar_count"] is None
+
+
+def test_library_groups_reused_jobs_and_notes_survive_new_session(ui):
+    from centauro_atlas_bridge.dashboard.library import Notebook, entry_key
+
+    at, core = ui
+    activate(at)
+    session = at.session_state["dashboard_session"]
+    request = Request("AAPL", "2025-01-02", "2025-01-03")
+    core.start(session.profile, request)
+    core.start(session.profile, request)
+    core.state.update("job-2", mode="reused")
+    at.radio(key="section").set_value("Datos").run()
+    selected = next(e for e in at.selectbox if e.label == "Conjunto guardado")
+    assert len(selected.options) == 1
+    assert any("2 trabajos" in e.value for e in at.caption)
+    field(at, "Nombre del conjunto").input("Muestra para tesis")
+    field(at, "Etiquetas").input("tesis, demo")
+    at.text_area[0].input("Datos revisados para investigación.")
+    button(at, "Guardar notas").click().run()
+    assert not at.error
+    key = entry_key(core.state.get("job-1"))
+    assert Notebook(core.state.directory).all()[key]["title"] == "Muestra para tesis"
+    at.radio(key="section").set_value("Investigación").run()
+    assert any("al menos dos conjuntos" in e.value for e in at.info)
+    assert core.starts == 2
+
+
+def test_wizard_reviews_without_dispatch_and_uses_reviewed_request(ui):
+    at, core = ui
+    activate(at)
+    at.radio(key="section").set_value("Extracciones").run()
+    field(at, "Activo").input("MSFT")
+    button(at, "Revisar solicitud").click().run()
+    assert core.starts == 0
+    assert at.session_state["extraction_draft"]["request"]["ticker"] == "MSFT"
+    at.run()
+    assert core.starts == 0
+    button(at, "Iniciar extracción").click().run()
+    assert core.state.get("job-1")["request"]["ticker"] == "MSFT"
+    at.run()
+    assert core.starts == 1
+
+
+def test_reconfiguring_profile_clears_open_data_and_pending_request(ui, monkeypatch):
+    at, core = ui
+    activate(at)
+    profile = at.session_state["dashboard_session"].profile
+    dataset = app.demo_dataset()
+    core.start(profile, dataset.request)
+    monkeypatch.setattr(app, "read_extraction", lambda *_: dataset)
+    at.radio(key="section").set_value("Datos").run()
+    button(at, "Verificar y abrir datos").click().run()
+    assert at.session_state["snapshots"]
+    at.radio(key="section").set_value("Conexiones").run()
+    field(at, "Base de datos").input("other_database")
+    button(at, "Activar perfil en esta sesión").click().run()
+    assert "snapshots" not in at.session_state
+    at.radio(key="section").set_value("Datos").run()
+    assert not at.dataframe and button(at, "Verificar y abrir datos").disabled
+
+
+def test_exact_inspector_renders_int64_as_text_without_javascript_rounding(
+    ui, monkeypatch
+):
+    from dataclasses import replace
+
+    at, _ = ui
+    dataset = app.demo_dataset()
+    dataset = replace(dataset, bars=(replace(dataset.bars[0], volume=2**60 + 1),))
+    monkeypatch.setattr(app, "demo_dataset", lambda: dataset)
+    button(at, "Explorar datos de prueba").click().run()
+    assert not at.exception and not at.error
+    assert str(2**60 + 1) in at.code[0].value
+    assert '"volume": 1152921504606846977' in at.code[0].value

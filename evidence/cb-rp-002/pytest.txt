@@ -1,0 +1,13 @@
+........................................................................ [ 22%]
+.......................................................ssssss........... [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+.....................................                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] C:\Users\antho\Documents\Codex\2026-10-22\aq\outputs\Centauro-Bridge\tests\integration\test_atlas_connection.py:6: Real Atlas pending: set CENTAURO_REAL_ATLAS=1 with a dedicated MVP database.
+SKIPPED [1] C:\Users\antho\Documents\Codex\2026-10-22\aq\outputs\Centauro-Bridge\tests\integration\test_atlas_store.py:10: Real Atlas pending: set CENTAURO_REAL_ATLAS=1 with a dedicated MVP database.
+SKIPPED [1] C:\Users\antho\Documents\Codex\2026-10-22\aq\outputs\Centauro-Bridge\tests\integration\test_checkpoints.py:14: Real Atlas pending: set CENTAURO_REAL_ATLAS=1 with a dedicated MVP database.
+SKIPPED [1] C:\Users\antho\Documents\Codex\2026-10-22\aq\outputs\Centauro-Bridge\tests\integration\test_ingestion_runs.py:16: Real Atlas pending: set CENTAURO_REAL_ATLAS=1 with a dedicated MVP database.
+SKIPPED [1] C:\Users\antho\Documents\Codex\2026-10-22\aq\outputs\Centauro-Bridge\tests\integration\test_massive_recovery.py:84: Real Atlas pending: set CENTAURO_REAL_ATLAS=1 with a dedicated MVP database.
+SKIPPED [1] C:\Users\antho\Documents\Codex\2026-10-22\aq\outputs\Centauro-Bridge\tests\integration\test_raw_ingestion.py:14: Real Atlas pending: set CENTAURO_REAL_ATLAS=1 with a dedicated MVP database.
+319 passed, 6 skipped in 90.00s (0:01:29)

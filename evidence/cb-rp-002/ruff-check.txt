@@ -1,0 +1,41 @@
+F401 [*] `sys` imported but unused
+  --> centauro_diagnostico_tls.py:13:8
+   |
+11 | import socket
+12 | import ssl
+13 | import sys
+   |        ^^^
+14 | from dataclasses import dataclass
+   |
+help: Remove unused import: `sys`
+   |
+12 | import ssl
+   - import sys
+13 | from dataclasses import dataclass
+   |
+
+SIM101 Multiple `isinstance` calls for `exc`, merge into a single call
+  --> centauro_diagnostico_tls.py:33:8
+   |
+31 |         reason = "".join(c for c in reason if c.isupper() or c.isdigit() or c == "_")[:64]
+32 |         return f"{kind}:{reason or 'UNKNOWN'}"
+33 |     if isinstance(exc, socket.timeout) or isinstance(exc, TimeoutError):
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+34 |         return f"{kind}:TIMEOUT"
+35 |     if isinstance(exc, OSError):
+   |
+help: Merge `isinstance` calls for `exc`
+
+BLE001 Do not catch blind exception: `Exception`
+  --> centauro_diagnostico_tls.py:88:12
+   |
+86 |     try:
+87 |         nodes = get_nodes(host)
+88 |     except Exception as exc:
+   |            ^^^^^^^^^
+89 |         print("SRV_DNS_FAIL", safe_error(exc))
+90 |         return 1
+   |
+
+Found 3 errors.
+[*] 1 fixable with the `--fix` option (1 hidden fix can be enabled with the `--unsafe-fixes` option).

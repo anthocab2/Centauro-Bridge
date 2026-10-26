@@ -1,100 +1,54 @@
-# Validación de Centauro Bridge
+# Validación — CB-RP-002 Laboratorio
 
-Fecha local: 22 de octubre de 2026. Entorno propio de Codex: Windows, CPython 3.11.15, dependencias fijadas en `uv.lock`. HBT-CEN-002 no se ejecutó en Linux durante esta entrega.
+26/10/2026. Checkout Windows; runtime y pruebas en Ubuntu-24.04/WSL, CPython 3.11.16, Streamlit 1.66.1. Entrega anterior aceptada CB-RP-001: 276/6, conservada completa en docs/history/pre-cb-rp-002-validation.md. Los resultados actuales no se atribuyen a aquella entrega.
 
-## HBT-CEN-002 — ejecución propia de Codex
+## Alcance y conservación
 
-`uv sync --locked --python 3.11` aprobado. Suite completa: **190 passed, 6 skipped**. Ruff aprobado. Revisión de espacios `git diff --check` aprobada. Son las 140 pruebas anteriores y 50 casos nuevos. Las seis omisiones siguen siendo integraciones Atlas, no fallos ocultados ni pruebas del lector omitidas.
+Gate: manifiesto del encargo 9/9 y ocho archivos Python aceptados iguales a su ZIP. Respaldo inicial de 185 archivos y SQLite privados. Nuevos módulos de análisis puro, servicio/persistencia, demo y UI; integración mínima en CaseStore, cases.py y app.py. No se modificó motor, lector, perfiles, seguridad ni Pegazu. La publicación Git fue autorizada posteriormente por el usuario; reemplaza la prohibición anterior para esta publicación.
 
-| Criterio | Evidencia ejecutada |
+## Pruebas automáticas
+
+| Comando | Resultado observado |
 | --- | --- |
-| Páginas y chunks | Reconstrucción con varios fragmentos, hashes originales, orden UTC y procedencia conservada |
-| Canonicidad | Capturas alternativas excluidas aun si se entregan al reconstructor; consultas raw limitadas a IDs del ledger |
-| Selección | Perfil, clúster, base, proveedor, solicitud e identidad incompatibles rechazados antes de crear el cliente |
-| Integridad actual | Payload alterado, fragmento ausente, conflictos, hashes, run inválido/fallido, chunks y cambios de run/ledger durante lectura rechazados |
-| Barras | Vacío válido, duplicados exactos con páginas de origen, conflicto OHLCV, números inválidos, timestamp UTC, conteo y orden |
-| Sin efectos de lectura | Colecciones MongoDB simuladas y entorno sin cambios; conteo histórico conserva null |
-| Tabla y gráfico | Mismo DataFrame filtrado; timestamps, OHLCV y volumen de ambas trazas coinciden; no se rellenan huecos |
-| Conexiones | Ping sin afirmar escritura; una petición Massive acotada, respuesta vacía válida y errores 401/403/429 seguros |
-| Sesión y trabajos | Streamlit AppTest: reruns/consulta/doble envío sin nuevos inicios, trabajo en SQLite visible en nueva sesión, perfil bloqueado durante ejecución, inicio incierto reconciliado y reanudación única |
-| Lectura en UI | Lectura sólo por botón, reruns reutilizan snapshot, un fallo posterior lo retira y no reescribe el histórico |
-| Secretos | Campos password; credenciales fuera de mensajes, representaciones públicas y SQLite; lector no importa configuración global |
-| Core conservado | Regresiones de exclusión entre procesos, persistencia del trabajador, recuperación y reanudación continúan pasando |
+| `.venv/bin/python -m pytest -q -ra` | **319 passed, 6 skipped in 90.00s**, salida 0 |
+| Ruff sobre diez Python de CB-RP-002 | Aprobado |
+| Formato sobre esos diez Python | Aprobado |
+| `ruff check .` | Salida 1: F401, SIM101 y BLE001 previos en centauro_diagnostico_tls.py |
+| `ruff format --check .` | Salida 1: 32 archivos; el adicional frente a los 31 del informe anterior es docs/expedientes.md, ya existente al iniciar CB-RP-002 |
+| `git diff --check` | Aprobado antes del cierre; comprobación final adjunta |
 
-Los tests del lector usan `mongomock` y documentos creados con el constructor legacy como referencia de contratos. AppTest usa un doble del coordinador con SQLite real para contar invocaciones; la exclusión efectiva del trabajador está cubierta por las pruebas existentes con procesos reales. Ni esos dobles ni la demo equivalen a una ejecución real Massive + Atlas.
+Logs en evidence/cb-rp-002/. Wrapper pytest: 92.12s; 90.00s es tiempo de pytest. Las seis integraciones heredadas requieren CENTAURO_REAL_ATLAS=1/base dedicada y permanecen omitidas, no aprobadas. No se relajaron pruebas. No se volvió a ejecutar toda la suite por cambios posteriores exclusivamente documentales.
 
-Arranque real comprobado:
+43 casos nuevos, contando parametrizaciones: cálculos conocidos, constante/ascenso/descenso, 0/1/2 observaciones, cierres inválidos, overflow, timestamps/desorden/duplicados, sesión ET/DST, fechas fuera de rango, intersecciones de 2–4 series, ausencia de solapamiento, cobertura, identidades/fingerprint, pureza, exportaciones, errores y límites. Servicio: una lectura nueva por referencia, snapshot/capturas cambiados, conflictos antes/después de lectura y guardado, archivo/perfil ausente, historial/tampering, doble Save y nuevas ejecuciones. UI AppTest: cálculo sólo por acción, demo no guardable, chart/table del mismo resultado, errores, navegación e historial sin perfil.
 
-```powershell
-uv run streamlit run dashboard.py --server.address 127.0.0.1 --server.port 8501 --server.headless true -- --state-dir 'C:\Users\antho\Documents\Codex\2026-10-22\aq\work\dashboard-validation-state'
-```
+## Persistencia y prueba real
 
-Se usó un estado aislado para la validación. El comando normal de producto es `uv run streamlit run dashboard.py`, con el directorio estable por defecto. Se abrió el navegador, se recorrió **Explorar datos de prueba**, se verificaron diez barras y se aplicó el filtro desde 2026-10-05: ocho filas y gráfico correspondiente. No se introdujeron credenciales ni se crearon trabajos. Las capturas son del viewport disponible del navegador local; el aviso identifica los datos sintéticos.
+Caso existente 31c082ac1e2a44988593d943d1a7c1c3, revisión 3, una referencia AAPL/2026-10-23. Lectura autenticada por el lector canónico a **2026-10-26T11:37:57.729960+00:00**. Se calcularon y guardaron resultados mediante LaboratoryService/AnalysisStore del producto, ejecutados por un helper local. Esto acredita servicio y persistencia, no una operación final desde el navegador.
 
-| Identificación del ejemplo | Gráfico filtrado |
-| --- | --- |
-| ![Datos de prueba identificados](images/dashboard-demo.png) | ![Velas y volumen de ocho barras sintéticas](images/dashboard-chart.png) |
+analysis_run_id: `4496aa8703254d43920902aca9e9c74b`. Fingerprint: `18ef0cad3bab7277d43668693cf33991dc0a3d2085e2a724a2b2e69aabfc8fe7`. Una observación alineada, base 100; retorno acumulado, volatilidad y drawdown máximo null con insufficient_observations. No se atribuyen métricas de evolución ni comparación real a esta barra.
 
-## HBT-CEN-001 — ejecución propia de Codex
+Se detuvo sólo el servidor de este checkout sin trabajos activos y se inició el lanzador Windows existente. Streamlit **2748→2889**. Un nuevo proceso abrió el mismo análisis después del reinicio: documento idéntico, lectura histórica conservada y sin red en la reapertura. `real-report.json`, `real-reopen.json`, analysis-before/after-restart.json y runtime-before/after-restart.json documentan la secuencia. annotations, research_cases, research_case_datasets y los dos jobs son iguales al respaldo anterior. La migración real añade analysis_runs y pasa research_schema de 1 a 2.
 
-## Validación sin servicios externos
+Un fallo de atributo en el helper de informe ocurrió después del guardado correcto. Se corrigió únicamente el helper; se recuperó la misma ejecución y no se repitió el cálculo. No se oculta como éxito del primer helper ni se atribuye al producto.
 
-```powershell
-uv sync --locked --python 3.11
-uv run pytest -q
-uv run ruff check .
-git diff --check
-```
+La fixture de migración conserva una anotación/favorito y PRAGMA user_version=7, prueba repetición y reapertura en un subproceso. Esa fixture no es el estado real del PC. No se ejecutó extracción nueva, petición Massive, modificación de Atlas o cambio de credenciales.
 
-Resultado final de pytest: **140 passed, 6 skipped**. Son 94 regresiones unitarias del origen y 46 casos nuevos del core. Las seis omisiones corresponden exclusivamente a las pruebas de integración Atlas preservadas, que requieren credenciales y la activación explícita `CENTAURO_REAL_ATLAS=1`. Ruff y la revisión de espacios del diff pasan. Los resultados de la ejecución se guardan también en `validation-results.txt`.
+## Demo sintética
 
-| Criterio | Evidencia ejecutada |
-| --- | --- |
-| Configuración fija | Dataclasses congeladas, entorno del coordinador intacto, credenciales resueltas una vez, dotenv ajeno ignorado e importación tardía del motor |
-| Exclusión real | Dos solicitudes simultáneas: una aceptada y otra ocupada; un solo registro activo; bloqueo mantenido durante verificación |
-| Independencia y recuperación | Trabajador sigue vivo después de terminar el proceso solicitante; trabajador terminado se marca interrumpido; PID/fecha/token incorrectos no prueban vida |
-| Reanudación | Nuevo job_id enlazado al anterior, mismo extraction_id y rechazo de otro destino |
-| Persistencia única | Extractor/verificador reales con E/S simulada; segunda ejecución reutiliza sin descargar ni duplicar raw |
-| Estados | Ejecución/almacenamiento completados con verificación fallida; interrupción consultable; éxito sólo tras confirmación |
-| Resultados | Nueva extracción, vacía válida, reutilización, reanudación paginada y recuperación del checkpoint final; bar_count desconocido |
-| Diagnósticos | HTTP controlado 401, 403, 429 y reintentos; errores de transporte, credenciales/permisos Atlas y trabajador; sin textos secretos |
-| Regresión | Las 94 pruebas originales permanecen y pasan; hashes de los archivos importados consignados en `engine-provenance.json` |
+DEMO-A 100,110,99 y DEMO-B 100,100,100; tres fechas comunes. Resultado A: −1 % acumulado, −10 % drawdown, 224.499443… % volatilidad anualizada. B: cero para las tres métricas. JSON/CSV se generan desde el mismo módulo de cálculo. Rotulado source_kind=synthetic_demo, sin expediente ni persistencia canónica. No es evidencia de mercado real.
 
-La simulación MongoDB no sustituye el comportamiento transaccional, permisos, red ni límites reales de Atlas. Las pruebas con procesos verifican el bloqueo y la recuperación en el sistema operativo, no sólo mediante dobles en memoria.
+## Revisión visual: pendiente
 
-## Evidencia externa de HBT-CEN-001, aportada por el usuario
+Se abrió previamente la pantalla Laboratorio en navegador integrado y se obtuvo una toma de 1440×1000. La revisión de la imagen detectó composición incompleta en la barra lateral; **se excluye como captura aprobada**. No se presenta como vista completa correcta ni se retoca. Inventario explícito en evidencia.
 
-ChatGPT revisó una copia exacta de `c046f7bfd8fbf25170d3d49705375684b86ba4ee` en Linux, CPython 3.11.17, con las dependencias de ese `uv.lock`. Resultado informado: **140 aprobadas, 6 integraciones Atlas omitidas y Ruff aprobado**. Las pruebas completas pasaron fuera de las restricciones de procesos del sandbox y sin cambios al código.
+En la reanudación, el inventario de navegadores fue vacío y `createBrowserTab(iab)` indicó Browser is not available: iab. El intento anterior de seleccionar Edge con mcp__cua_repl se detuvo porque no pudo determinar su URL con confianza suficiente para aplicar su política. No fue un rechazo por falta de autorización del usuario, ni se eludieron controles. La apertura en Codex quedó queued, no confirmada visible.
 
-Es una revisión externa reportada en el encargo, distinta de las ejecuciones propias de Codex en Windows. Aporta evidencia POSIX para HBT-CEN-001; no confirma HBT-CEN-002 en Linux ni integración real Massive + Atlas.
+Pendientes: recorrido gráfico final calcular/guardar/reabrir, capturas escritorio 1440×1000 y móvil 390×844, teclado en el nuevo módulo, zoom nativo al 200 % y movimiento reducido activado. AppTest y reapertura por API no sustituyen estos pasos. Comparación real multiactivo, grandes volúmenes y seis integraciones heredadas también siguen pendientes.
 
-## Prueba real pequeña — pendiente en HBT-CEN-002
+## Evidencia histórica separada
 
-No estaban configuradas `MASSIVE_API_KEY` ni `MONGODB_URI`, ni una conexión operativa de este core a la base MVP. No se realizó extracción real. No se da por comprobada la capacidad de ningún plan Massive.
+- CB-RP-001: 276 aprobadas/6 omitidas, persistencia de expediente y lectura real tras reinicio.
+- Biblioteca: 251/6; HBT-CEN-004: 238/6 con reutilización y arranque Windows→WSL.
+- Entrega UI anterior, evidencia externa: Linux, CPython 3.11.17; pytest -q -ra 194 aprobadas/6 omitidas; ruff check . aprobado; arranque/revisión con datos de demostración. Corresponde a aquella entrega.
 
-1. Prepare una base dedicada al MVP y configure el perfil público; no use una base de investigación o producción. El ejemplo usa `centauro_bridge_mvp`.
-2. Introduzca las credenciales en los campos protegidos de **Conexiones**, como explica la [guía de uso](user-guide.md), o en el entorno de la CLI como muestra el README. No las pase como argumentos CLI ni las guarde en archivos versionados. Si combina ambos, conserve perfil público y directorio de estado.
-3. Inicie una solicitud pequeña y consulte su resultado:
-
-```powershell
-$primero = uv run centauro-bridge start --profile profiles/mvp.example.toml AAPL 2025-01-02 2025-01-03 | ConvertFrom-Json
-uv run centauro-bridge status $primero.job_id
-```
-
-4. Cuando termine, compruebe `state=verified`, `execution_status=completed`, `storage_status=completed`, `verification_status=verified`. Si la ventana histórica no está permitida por la cuenta, seleccione una ventana breve admitida; conserve el diagnóstico observado, sin deducir un plan exacto.
-5. En **Datos**, seleccione el trabajo, pulse **Verificar y abrir datos** y compruebe conteo reconstruido, periodo observado UTC, proveedor, ajuste, referencias y correspondencia de tabla/gráfico. Un vacío válido es posible según el periodo. Registre la evidencia sin secretos. Repita exactamente la misma solicitud después de que termine el primer trabajador. Espere otro job_id, igual extraction_id, `result.mode=reused`, `verified=true` y `bar_count=null` en el core. Abra también ese resultado en el panel. Si existe un checkpoint completo de un intento fallido puede aparecer `recovered`.
-6. Para probar concurrencia contra servicios reales, solicite el segundo trabajo mientras el primero siga activo: debe devolver `busy`. Para probar recuperación, use únicamente la base MVP y compruebe la identidad completa del trabajador antes de terminarlo; después consulte su estado y use `resume`.
-
-Pruebas de integración Atlas heredadas, separadas de la extracción real Massive (la prueba de recuperación heredada usa HTTP simulado):
-
-```powershell
-$env:MONGODB_DATABASE = "centauro_bridge_mvp"
-$env:CENTAURO_REAL_ATLAS = "1"
-uv run pytest tests/integration -q -rs
-```
-
-Estos tests crean datos de prueba en la base indicada y limpian sus registros. La conexión Atlas debe estar operativa. El test de recuperación heredado puede omitir por indisponibilidad de conexión: cualquier omisión significa integración pendiente, nunca validación real satisfactoria. La prueba Massive + Atlas sólo queda validada al ejecutar el procedimiento anterior y registrar su evidencia sin secretos.
-
-## Límites y pendientes para HBT-CEN-003
-
-Pendientes: ejecutar el recorrido real pequeño y su reutilización, validar HBT-CEN-002 en POSIX y medir consumo con extracciones grandes. El lector carga en memoria y valida un snapshot al abrir; no vigila cambios posteriores ni ofrece aislamiento transaccional de lectura. El bloqueo coordina sólo una instalación local con un directorio estable. IA, brokers, multiusuario, análisis avanzados, cancelación y colas quedan fuera del alcance; no se declaran implementados ni comprometidos para HBT-CEN-003.
+La validación global de CB-RP-002 queda **parcial**, con pruebas automáticas, lectura real y persistencia confirmadas, y cierre visual pendiente. El ZIP entrega código/MD completos, resultados reales y sintéticos separados, pruebas, inventario, patch de esta entrega y hashes. No incluye secretos ni cuaderno privado.

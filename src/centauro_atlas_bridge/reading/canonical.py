@@ -73,12 +73,19 @@ def validate_selection(profile: Profile, job: dict) -> Request:
 
 def _bar(record: dict, page: int) -> Bar:
     try:
-        if not isinstance(record, dict) or type(record.get("t")) is not int:
+        # PyMongo decodes BSON int64 as an int subclass; bool is not a timestamp.
+        if (
+            not isinstance(record, dict)
+            or not isinstance(record.get("t"), int)
+            or isinstance(record["t"], bool)
+        ):
             raise ReadingError("invalid_bar")
         timestamp = datetime.fromtimestamp(record["t"] / 1000, tz=UTC)
         values = [record[key] for key in ("o", "h", "l", "c", "v")]
         if any(
-            type(value) not in (int, float) or not math.isfinite(value)
+            not isinstance(value, (int, float))
+            or isinstance(value, bool)
+            or not math.isfinite(value)
             for value in values
         ):
             raise ReadingError("invalid_bar")

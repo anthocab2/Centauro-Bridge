@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-26T11:38:09.136537+00:00",
+  "phase": "report",
+  "analysis_run_id": "4496aa8703254d43920902aca9e9c74b",
+  "fingerprint": "18ef0cad3bab7277d43668693cf33991dc0a3d2085e2a724a2b2e69aabfc8fe7",
+  "canonical_reads_at": [
+    "2026-10-26T11:37:57.729960+00:00"
+  ],
+  "aligned_observations": 1,
+  "jobs_unchanged": true,
+  "previous_tables_unchanged": {
+    "annotations": true,
+    "research_cases": true,
+    "research_case_datasets": true
+  },
+  "reopened_exactly": false,
+  "method": "LaboratoryService/AnalysisStore through task-local Python helper; not a browser action"
+}

@@ -1,0 +1,91 @@
+{
+  "draft": {
+    "analysis_run_id": "4496aa8703254d43920902aca9e9c74b",
+    "result": {
+      "spec": {
+        "case_id": "31c082ac1e2a44988593d943d1a7c1c3",
+        "case_revision_at_start": 3,
+        "inputs": [
+          {
+            "destination_fingerprint": "f1d9d2d3b0e8af70ad048e8e22b896377d6379d43ce5553ff42b1a9219d79267",
+            "extraction_id": "6c25cdb202ba654b747b0122034119355f064d04587e4482587f6e90b95a746c",
+            "snapshot_id": "df99248d00469e97deccf436a59a19fb699d56927236b7fc33a183e90477ee77",
+            "provider": "massive",
+            "ticker": "AAPL",
+            "adjusted": true,
+            "interval": "1day",
+            "start_date": "2026-10-23",
+            "end_date": "2026-10-23"
+          }
+        ],
+        "date_from": "2026-10-23",
+        "date_to": "2026-10-23",
+        "source_kind": "canonical",
+        "schema_version": 1,
+        "alignment_policy": "intersection",
+        "metric_version": "descriptive-v1",
+        "annualization_sessions": 252,
+        "session_timezone": "America/New_York"
+      },
+      "analysis_fingerprint": "18ef0cad3bab7277d43668693cf33991dc0a3d2085e2a724a2b2e69aabfc8fe7",
+      "series": [
+        {
+          "reference": {
+            "destination_fingerprint": "f1d9d2d3b0e8af70ad048e8e22b896377d6379d43ce5553ff42b1a9219d79267",
+            "extraction_id": "6c25cdb202ba654b747b0122034119355f064d04587e4482587f6e90b95a746c",
+            "snapshot_id": "df99248d00469e97deccf436a59a19fb699d56927236b7fc33a183e90477ee77",
+            "provider": "massive",
+            "ticker": "AAPL",
+            "adjusted": true,
+            "interval": "1day",
+            "start_date": "2026-10-23",
+            "end_date": "2026-10-23"
+          },
+          "available_observations": 1,
+          "range_observations": 1,
+          "aligned_observations": 1,
+          "coverage_percent": 100.0,
+          "observed_from": "2026-10-23",
+          "observed_to": "2026-10-23",
+          "cumulative_return": {
+            "value": null,
+            "reason": "insufficient_observations",
+            "n": 1
+          },
+          "annualized_volatility": {
+            "value": null,
+            "reason": "insufficient_observations",
+            "n": 0
+          },
+          "max_drawdown": {
+            "value": null,
+            "reason": "insufficient_observations",
+            "n": 1
+          },
+          "points": [
+            {
+              "session_date": "2026-10-23",
+              "normalized": 100.0,
+              "observed_return": null,
+              "drawdown": 0.0
+            }
+          ]
+        }
+      ],
+      "common_dates": [
+        "2026-10-23"
+      ],
+      "warnings": [
+        "insufficient_observations",
+        "price_only"
+      ]
+    },
+    "computed_at": "2026-10-26T11:37:57.879359+00:00",
+    "verified_at": [
+      "2026-10-26T11:37:57.729960+00:00"
+    ]
+  },
+  "case_revision_at_save": 3,
+  "saved_at": "2026-10-26T11:37:57.879387+00:00",
+  "status": "saved"
+}

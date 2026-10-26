@@ -1,6 +1,6 @@
 """Thin Massive/Atlas adapter: the legacy extractor remains the sole raw writer."""
 
-from .diagnostics import VerificationFailed
+from .diagnostics import VerificationFailed, diagnostic_stage
 from .models import Request
 
 
@@ -22,8 +22,10 @@ class MassiveAtlasAdapter:
             f"/v2/aggs/ticker/{request.ticker}/range/1/day/"
             f"{request.start_date}/{request.end_date}"
         )
-        checkpoint = get_checkpoint("massive", endpoint, extraction_id)
-        previous_run = get_run(extraction_id)
+        with diagnostic_stage("atlas_checkpoint_read"):
+            checkpoint = get_checkpoint("massive", endpoint, extraction_id)
+        with diagnostic_stage("atlas_run_read"):
+            previous_run = get_run(extraction_id)
         if checkpoint and checkpoint.get("metadata", {}).get("completed"):
             mode = (
                 "reused"
@@ -37,17 +39,19 @@ class MassiveAtlasAdapter:
         progress(state="executing", execution_status="running", mode=mode)
         # Return value is raw document IDs, not bars or necessarily new writes.
         # [] is a valid successful completed-checkpoint reuse/recovery.
-        extract_daily_aggs(**request.public())
+        with diagnostic_stage("extractor"):
+            extract_daily_aggs(**request.public())
         progress(
             state="verifying",
             execution_status="completed",
             storage_status="completed",
             verification_status="running",
         )
-        verification = verify_extraction(extraction_id)
-        if verification.get("verified") is not True:
-            progress(verification_status="invalid")
-            raise VerificationFailed
+        with diagnostic_stage("atlas_verification"):
+            verification = verify_extraction(extraction_id)
+            if verification.get("verified") is not True:
+                progress(verification_status="invalid")
+                raise VerificationFailed
         total = verification.get("total_results")
         # The verifier can prove emptiness. A canonical analytical bar reader is future work.
         data_status = "empty" if type(total) is int and total == 0 else "unknown"

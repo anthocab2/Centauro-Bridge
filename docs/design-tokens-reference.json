@@ -1,0 +1,57 @@
+{
+  "name": "Centauro Bridge — Bosque",
+  "version": "0.1.0-design",
+  "status": "Propuesta visual para HBT-CEN-002-UI",
+  "color": {
+    "accent": "#79AE60",
+    "forest": "#2B3A27",
+    "background": "#0D1511",
+    "sidebar": "#111B15",
+    "surface": "#14201A",
+    "surfaceRaised": "#1A2A20",
+    "text": "#EEF3EA",
+    "muted": "#A8B5A4",
+    "secondary": "#91A18D",
+    "buttonText": "#10170D",
+    "border": "#2A3327",
+    "warning": "#D5B16B",
+    "error": "#DE9494",
+    "neutral": "#A8B5A4"
+  },
+  "colorSource": {
+    "accent": "RGB 121, 174, 96, medido en la muestra uniforme 1074741898594210288.jpg del usuario.",
+    "forest": "RGB 43, 58, 39: color representativo aproximado de la referencia con textura Atelier Opale.jpg; la imagen contiene varios tonos.",
+    "other": "Colores de soporte propuestos para esta interfaz."
+  },
+  "typography": {
+    "family": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+    "bodyPx": 14,
+    "secondaryMinPx": 11,
+    "labelPx": 12,
+    "pageTitlePx": 29,
+    "numberStyle": "tabular-nums"
+  },
+  "layout": {
+    "sidebarPx": 218,
+    "contentMaxPx": 1660,
+    "spacePx": [4, 8, 12, 16, 24, 32],
+    "cardRadiusPx": 9,
+    "controlRadiusPx": 6,
+    "focusRingPx": 2
+  },
+  "contrastCalculated": {
+    "accentOnBackground": 7.10,
+    "accentOnSurface": 6.42,
+    "textOnSurface": 14.90,
+    "mutedOnSurface": 7.84,
+    "buttonTextOnAccent": 6.99,
+    "lightTextOnAccent": 2.32,
+    "method": "Cálculo de luminancia relativa sRGB. Estos pares no certifican la accesibilidad de toda la aplicación."
+  },
+  "logo": {
+    "file": "assets/centauro-simbolo-concepto.png",
+    "format": "PNG RGBA, concepto generado, no vector",
+    "uiRendering": "La maqueta usa el alfa del PNG como máscara CSS y aplica accent como color sólido. El PNG fuente conserva variaciones del render generado.",
+    "minimumRecommendedPx": 40
+  }
+}
