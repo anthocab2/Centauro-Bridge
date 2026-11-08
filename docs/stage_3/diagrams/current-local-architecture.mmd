@@ -1,0 +1,15 @@
+flowchart LR
+    UI[React and TypeScript browser] --> API[FastAPI local beta]
+    API --> AUTH[Session and workspace authorization]
+    AUTH --> PRIVATE[Private data and research services]
+    PRIVATE --> DB[(Local account and research SQLite)]
+    PRIVATE --> READER[Canonical reader]
+    PRIVATE --> EXEC[Managed extraction connection]
+    EXEC --> CORE[Coordinator and detached worker]
+    CLI[CLI and Streamlit] --> CORE
+    CORE --> JOBS[(Local jobs SQLite and OS lock)]
+    CORE --> ENGINE[Python ingestion engine]
+    ENGINE --> MASSIVE[Massive]
+    ENGINE --> ATLAS[(Atlas captures and evidence)]
+    READER --> ATLAS
+    DEMO[Isolated synthetic demo] --> API

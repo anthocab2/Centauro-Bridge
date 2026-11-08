@@ -24,7 +24,7 @@ Active privadamente el perfil existente en Conexiones para consultar Atlas. Los 
 
 ## Validación observada
 
-**319 pruebas aprobadas y 6 omitidas**, suite completa WSL/CPython 3.11.16. Ruff y formato sobre los diez Python de CB-RP-002 aprobados. Los controles globales conservan deuda de entregas anteriores; véase [validación](docs/validation.md).
+**319 pruebas aprobadas y 6 omitidas**, suite completa WSL/CPython 3.11.16. Ruff y formato sobre los diez Python de CB-RP-002 aprobados. Los controles globales conservan deuda de entregas anteriores; véase [validación — local reference](docs/holberton-local-references.md#l019).
 
 Lectura autenticada real de AAPL y guardado mediante el servicio del producto, seguidos de reinicio Windows→WSL: análisis recuperado exactamente; casos, referencias, anotaciones y dos jobs conservados. No se creó otra extracción. La reapertura gráfica final y las capturas escritorio/móvil del nuevo Laboratorio permanecen pendientes por falta de una superficie de navegador controlable; no se declaran aprobadas.
 
@@ -32,26 +32,71 @@ Lectura autenticada real de AAPL y guardado mediante el servicio del producto, s
 
 - [Guía](docs/user-guide.md), [inicio rápido](docs/quickstart.md), [Demo Day](docs/demo-day.md).
 - [Laboratorio: contratos y metodología](docs/laboratorio.md), [Expedientes](docs/expedientes.md).
-- [Arquitectura](docs/architecture.md), [validación](docs/validation.md), [registro de desarrollo](docs/development-log.md).
+- [Arquitectura](docs/architecture.md), [validación — local reference](docs/holberton-local-references.md#l019), [registro de desarrollo — local reference](docs/holberton-local-references.md#l015).
 - Las ediciones anteriores completas están en `docs/history/` y conservan su atribución histórica.
 
 ## Alcance
 
 Sin trading, broker, servicios pagos, dependencia de Pegazu ni cambios en su estado. Se conserva el motor de extracción, el lector canónico y la configuración. El ZIP excluye credenciales, SQLite privados, `.git`, `.venv` y cachés. La autorización posterior del usuario permite publicar en el repositorio Centauro-Bridge; reemplaza la restricción previa de no commit/push para esta publicación.
 
-## Project Charter — Stage 2
+## Holberton School — Final Portfolio Project
 
-La entrega de planificación de Holberton está en
-[docs/stage_2](docs/stage_2/README.md). Incluye el
-[Project Charter completo en inglés](docs/stage_2/PROJECT_CHARTER.md), con
-objetivos SMART, roles, alcance, riesgos y cronograma, y la
-[respuesta de la tarea 0](docs/stage_2/0-project_objectives.md).
-El cronograma es una propuesta pendiente de revisión con el equipo y el mentor.
+All academic deliverables for the solo **Centauro Bridge** project live in this
+repository. Anthony is the sole human member and holds ownership, PM,
+development, SCM, QA, documentation and presentation responsibilities.
+ChatGPT and Codex are AI tools, not teammates or independent reviewers.
 
-## Technical Documentation — Stage 3
+```text
+Centauro-Bridge/
+├── README.md
+├── docs/
+│   ├── holberton-stage-status.md
+│   ├── holberton-consolidation-review.md
+│   ├── holberton-publication.md
+│   ├── holberton-local-references.md
+│   ├── history/
+│   ├── stage_1/
+│   ├── stage_2/
+│   ├── stage_3/
+│   ├── stage_4/
+│   └── stage_5/
+├── src/
+└── tests/
+```
 
-La entrega de Stage 3 está en [docs/stage_3](docs/stage_3/README.md):
-[documentación técnica completa en inglés](docs/stage_3/TECHNICAL_DOCUMENTATION.md),
-[historias MoSCoW y mockups de la tarea 0](docs/stage_3/0-user_stories_and_mockups.md),
-arquitectura, clases, datos, secuencias, contratos de API y planes de SCM/QA.
-Los mockups usan valores sintéticos; la validación real de servicios sigue pendiente.
+| Stage | Deliverable |
+| --- | --- |
+| [Stage 1](docs/stage_1/README.md) | Five research/selection tasks and a transparent retrospective project change. |
+| [Stage 2](docs/stage_2/README.md) | Original Charter preserved, scope evolution recorded, and objectives compared with evidence. |
+| [Stage 3](docs/stage_3/README.md) | Historical blueprint retained with a current local React/FastAPI reconciliation and actual API/data reference. |
+| [Stage 4](docs/stage_4/README.md) | Proposed sprint plan, supported development history, progress, solo reviews and current QA evidence. |
+| [Stage 5](docs/stage_5/README.md) | Final report, lessons, retrospective, editable PowerPoint, speaker notes, script and demo checklist. |
+
+Start with the [stage status and open gates](docs/holberton-stage-status.md),
+[final report](docs/stage_5/FINAL_REPORT.md), or
+[presentation](docs/stage_5/presentation/Centauro_Bridge_Final_Presentation.pptx).
+The historical **Frost & Scoop Stock Flow** files and Git history are retained
+in an independent backup. Its remote repository was already deleted under a
+separate owner authorization; see the [preservation record](docs/history/holberton-stage-1-retirement.md).
+
+HBT-CENTAUR-ALL-STAGES-001 is prepared for owner audit, not formal academic
+approval. The [14-task index](docs/holberton-stage-status.md) and
+[scope/evidence reconciliation](docs/holberton-consolidation-review.md) distinguish
+published `58dfb964`, newer uncommitted local features, historical reports and
+retained HBT-FINAL-001 tests. No application tests are rerun by this consolidation. Original charter
+targets are not all achieved. The live presentation remains pending Anthony.
+The owner subsequently authorized publication of the academic documentation.
+See the [publication scope](docs/holberton-publication.md). The beta application
+code remains local, and Stage 5 Task 3 remains PENDING.
+
+
+## Beta privada: CB-WEB-002B
+
+La beta incluye Actividad de solo lectura con permisos de trabajo independientes de los datasets. No asigna historial al iniciar sesión ni controla extracciones. Estado: implementado y validado con cuentas sintéticas; autorización histórica real y G6 pendientes.
+
+Documentación actual: [informe — local reference](docs/holberton-local-references.md#l011), [API — local reference](docs/holberton-local-references.md#l010), [uso y migración — local reference](docs/holberton-local-references.md#l013), [privacidad y persistencia — local reference](docs/holberton-local-references.md#l012), [validación — local reference](docs/holberton-local-references.md#l014).
+
+
+## CB-PLAN-001 + CB-AI-001
+
+Suscripciones muestra Próximamente, sin cobros. El expediente guardado incorpora un asistente contextual y vista previa local con evidencia/cálculos Python. La IA externa queda apagada por defecto y pendiente de presupuesto/credencial/evaluación; no se simula en el producto. [Uso y arquitectura — local reference](docs/holberton-local-references.md#l001), [privacidad y límites — local reference](docs/holberton-local-references.md#l002), [validación — local reference](docs/holberton-local-references.md#l003), [suscripciones — local reference](docs/holberton-local-references.md#l018). El lanzador Windows existente sirve la beta en 8530. Sin nueva asignación histórica.

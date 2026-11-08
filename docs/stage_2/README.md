@@ -11,6 +11,17 @@ and provides a local interface for inspecting verified results.
 | [PROJECT_CHARTER.md](./PROJECT_CHARTER.md) | Complete charter with all five required sections. |
 | [0-project_objectives.md](./0-project_objectives.md) | Standalone answer for Task 0, Define Project Objectives. |
 
+## Documentation audit and later evolution
+
+The [8 November 2026 audit and evolution addendum](./AUDIT_AND_EVOLUTION.md)
+checks all five required sections and distinguishes the original single-user
+MVP from later committed research features and the uncommitted local private
+beta. The charter and Task 0 remain unchanged; the audit does not assert that
+their proposed objectives have been achieved.
+
+The [main repository overview](../../README.md) indexes Stages 1–5, including
+the [retrospective Stage 1 revision](../stage_1/README.md).
+
 The assignment specifies the deliverable sections but gives no mandatory
 repository path or filename. This folder and these filenames organize the work
 within the existing Centauro Bridge repository.
@@ -47,3 +58,16 @@ different format.
 
 The source references are listed at the end of the charter. The intranet's
 resource links require access and were not used as evidence of their contents.
+
+## Final objective review
+
+The [version 1.1 objective evidence review](OBJECTIVE_STATUS.md) compares all
+three targets with available evidence and confirms solo ownership. Documentary
+coverage is complete for the supplied sections; objective achievement and
+academic approval remain separate decisions.
+
+## Publication follow-up — 8 November 2026
+
+The owner authorized publication after the audit. See the [publication scope](../holberton-publication.md)
+for the public/local evidence boundary. This publishes the documentation;
+academic acceptance and the real presentation remain pending.

@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-08",
+  "scope": "isolated copy; external Python sockets and DNS denied; no credentials copied; real Atlas gate disabled",
+  "pythonResult": {
+    "passed": 717,
+    "skipped": 6,
+    "failed": 0
+  },
+  "frontendResult": {
+    "passed": 162,
+    "failed": 0
+  },
+  "attempts": [
+    {
+      "name": "python",
+      "command": [
+        "/mnt/c/Users/antho/Documents/Codex/2026-10-22/aq/outputs/Centauro-Bridge/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--durations=5",
+        "--junitxml=/mnt/c/Users/antho/Documents/Codex/2026-11-08/a/work/HBT-FINAL-001/pytest.xml"
+      ],
+      "cwd": "/mnt/c/Users/antho/Documents/Codex/2026-11-08/a/work/HBT-FINAL-001/check",
+      "exitCode": 2,
+      "seconds": 40.48
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "/mnt/c/Users/antho/Documents/Codex/2026-10-22/aq/outputs/Centauro-Bridge/.venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "cwd": "/mnt/c/Users/antho/Documents/Codex/2026-11-08/a/work/HBT-FINAL-001/check",
+      "exitCode": 1,
+      "seconds": 0.42
+    },
+    {
+      "name": "python-current",
+      "command": [
+        "/home/antho/.local/share/centauro-bridge/runtimes/09c98880be7cbd13a526dc8d10155afef0458503f1f8d36f1ac276f8946f28b4/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--durations=5",
+        "--junitxml=/mnt/c/Users/antho/Documents/Codex/2026-11-08/a/work/HBT-FINAL-001/pytest-current.xml"
+      ],
+      "cwd": "/mnt/c/Users/antho/Documents/Codex/2026-11-08/a/work/HBT-FINAL-001/check",
+      "exitCode": 1,
+      "seconds": 140.3
+    },
+    {
+      "name": "python-final",
+      "command": [
+        "/home/antho/.local/share/centauro-bridge/runtimes/09c98880be7cbd13a526dc8d10155afef0458503f1f8d36f1ac276f8946f28b4/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--durations=5",
+        "--junitxml=/mnt/c/Users/antho/Documents/Codex/2026-11-08/a/work/HBT-FINAL-001/pytest-final.xml"
+      ],
+      "cwd": "/mnt/c/Users/antho/Documents/Codex/2026-11-08/a/work/HBT-FINAL-001/check",
+      "exitCode": 0,
+      "seconds": 139.14
+    }
+  ],
+  "frontendCommands": [
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1104-2876-0_26.1104.2876.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "compile-tests",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1104-2876-0_26.1104.2876.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.test.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1104-2876-0_26.1104.2876.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "--test",
+        "C:\\Users\\antho\\Documents\\Codex\\2026-11-08\\a\\work\\HBT-FINAL-001\\check\\frontend\\tests\\assistant.test.mjs",
+        "C:\\Users\\antho\\Documents\\Codex\\2026-11-08\\a\\work\\HBT-FINAL-001\\check\\frontend\\tests\\beta.test.mjs",
+        "C:\\Users\\antho\\Documents\\Codex\\2026-11-08\\a\\work\\HBT-FINAL-001\\check\\frontend\\tests\\contracts.test.mjs",
+        "C:\\Users\\antho\\Documents\\Codex\\2026-11-08\\a\\work\\HBT-FINAL-001\\check\\frontend\\tests\\extractions.test.mjs",
+        "C:\\Users\\antho\\Documents\\Codex\\2026-11-08\\a\\work\\HBT-FINAL-001\\check\\frontend\\tests\\laboratory.test.mjs",
+        "C:\\Users\\antho\\Documents\\Codex\\2026-11-08\\a\\work\\HBT-FINAL-001\\check\\frontend\\tests\\pwa.test.mjs",
+        "C:\\Users\\antho\\Documents\\Codex\\2026-11-08\\a\\work\\HBT-FINAL-001\\check\\frontend\\tests\\settings.test.mjs",
+        "C:\\Users\\antho\\Documents\\Codex\\2026-11-08\\a\\work\\HBT-FINAL-001\\check\\frontend\\tests\\ui.test.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1104-2876-0_26.1104.2876.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "setupCorrections": [
+    "Old .venv lacks exchange_calendars; selected pre-existing lock-matched Linux runtime used instead, without installation.",
+    "Initial isolated mirror omitted docs/pwa-icon-provenance.json. Copied unchanged fixture from source and reran full suite. No product or test modifications."
+  ],
+  "lint": "FAIL: I001 in tests/webapi/test_file_identity.py:1; existing import ordering left unchanged",
+  "warnings": "Starlette/httpx deprecation and two record_property/JUnit compatibility warnings",
+  "liveOperations": "Not performed",
+  "livePresentation": "Not delivered",
+  "independentHumanQA": "Not claimed"
+}

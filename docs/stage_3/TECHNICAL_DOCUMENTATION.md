@@ -1,5 +1,14 @@
 # Centauro Bridge — Technical Documentation
 
+> **Historical baseline preserved.** The original content below describes the
+> 23 October 2026 design at commit `4909630a`, including its proposed controls
+> and then-pending validation. For HBT-FINAL-001, read the
+> [current local baseline and audit](CURRENT_LOCAL_BASELINE.md) and
+> [local API/data reference](local-api-and-data-reference.md) first. Those
+> documents reconcile the inspected React/FastAPI extension without rewriting
+> the original plan or treating old results as current. Anthony is the sole
+> human project member; independent review remains unconfirmed.
+
 **Stage:** 3 · **Version:** 1.0 · **Prepared:** 23 October 2026
 
 **Owner:** Anthony (`anthocab2`) · **Review:** peer/mentor review pending

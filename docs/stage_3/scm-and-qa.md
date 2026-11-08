@@ -1,5 +1,14 @@
 # Source Control Management and Quality Assurance
 
+> **Historical baseline preserved.** The original content below describes the
+> 23 October 2026 design at commit `4909630a`, including its proposed controls
+> and then-pending validation. For HBT-FINAL-001, read the
+> [current local baseline and audit](CURRENT_LOCAL_BASELINE.md) and
+> [local API/data reference](local-api-and-data-reference.md) first. Those
+> documents reconcile the inspected React/FastAPI extension without rewriting
+> the original plan or treating old results as current. Anthony is the sole
+> human project member; independent review remains unconfirmed.
+
 This is the proposed MVP maintenance and acceptance process. It does not claim
 branch protections, CI jobs, reviewer assignments, or live tests were enabled
 or completed by the documentation submission.
@@ -100,7 +109,7 @@ each test's writes and cleanup before enabling it. These database tests alone
 do not prove a real Massive download.
 
 For end-to-end acceptance, follow the [user guide](../user-guide.md) and
-[existing validation procedure](../validation.md) with a valid Massive key and
+[existing validation procedure — local reference](../holberton-local-references.md#l019) with a valid Massive key and
 dedicated Atlas destination. Execute the two small requests, reopen each through
 the canonical reader, and compare the table/chart under a date filter. Record
 IDs, request parameters, timestamps, final states, and redacted verification

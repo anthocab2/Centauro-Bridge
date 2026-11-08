@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor User
+    participant UI as React UI
+    participant API as Local FastAPI
+    participant Auth as Session and grants
+    participant Core as Coordinator and worker
+    participant Atlas as Atlas evidence
+    User->>UI: Review request and confirm
+    UI->>API: Preview, then start operation
+    API->>Auth: Check session, origin, CSRF and connection policy
+    Auth-->>API: Authorized scope or deny
+    API->>Core: Start accepted request using existing engine
+    Core->>Atlas: Store captures, ledger and verification evidence
+    Core-->>API: Separate job and verification states
+    UI->>API: Explicitly publish verified operation
+    API->>Atlas: Canonical read and verification
+    API->>Auth: Record dataset and activity grants for this workspace
+    UI->>API: Open data and link to owned research case
+    API->>Auth: Recheck resource permission
+    API-->>UI: Verified records or safe error

@@ -1,5 +1,14 @@
 # Stage 3 — Technical Documentation
 
+> **Historical baseline preserved.** The original content below describes the
+> 23 October 2026 design at commit `4909630a`, including its proposed controls
+> and then-pending validation. For HBT-FINAL-001, read the
+> [current local baseline and audit](CURRENT_LOCAL_BASELINE.md) and
+> [local API/data reference](local-api-and-data-reference.md) first. Those
+> documents reconcile the inspected React/FastAPI extension without rewriting
+> the original plan or treating old results as current. Anthony is the sole
+> human project member; independent review remains unconfirmed.
+
 **Project:** Centauro Bridge · **Prepared:** 23 October 2026
 
 This submission translates the [Stage 2 charter](../stage_2/PROJECT_CHARTER.md)
@@ -34,7 +43,7 @@ to navigate between screens. They make no API calls and collect no credentials.
 | Verified data | [PNG](mockups/03-data.png) | [HTML](mockups/03-data.html) |
 
 Diagrams are embedded as Mermaid in the documents. Their editable `.mmd` files
-and rendered SVGs are in [diagrams](diagrams/). Markdown text explains each
+and rendered SVGs are in [diagrams — local reference](../holberton-local-references.md#l017). Markdown text explains each
 diagram for readers who cannot use the visual version.
 
 ## Status and boundaries
@@ -46,3 +55,16 @@ The application code is not changed by this submission. Plans and acceptance
 targets are labeled separately from existing behavior. Live Massive + Atlas
 acceptance and the two volunteer sessions remain pending; synthetic mockups
 and earlier automated tests do not establish that those milestones passed.
+
+## HBT-FINAL-001 reading order
+
+1. [Current local technical baseline and document audit](CURRENT_LOCAL_BASELINE.md).
+2. [Actual local routes, request models, and schema declarations](local-api-and-data-reference.md).
+3. The preserved historical documents above for core contracts and design history.
+4. [Current QA evidence](../stage_4/final_integration_qa.md) and [charter assessment](../stage_2/OBJECTIVE_STATUS.md).
+
+## Publication follow-up — 8 November 2026
+
+The owner authorized publication after the audit. See the [publication scope](../holberton-publication.md)
+for the public/local evidence boundary. This publishes the documentation;
+academic acceptance and the real presentation remain pending.
