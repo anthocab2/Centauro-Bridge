@@ -1,0 +1,130 @@
+{
+  "task": "CB-RESEARCH-ESE-001",
+  "as_of": "2026-11-08",
+  "scope": "Evidence summary of the existing local installation; documentation publication only.",
+  "release_reproduces_private_installation": false,
+  "account": {
+    "created_and_ui_login_verified": true,
+    "credentials_in_publication": false,
+    "remembered_session_max_days": 30
+  },
+  "storage": {
+    "accounts_cases_notes_saved_analyses": "Local SQLite",
+    "market_series": "MongoDB Atlas",
+    "private_state_in_publication": false
+  },
+  "case_revision": 4,
+  "real_datasets": 2,
+  "unique_observations": 464,
+  "saved_analyses": 6,
+  "executed_jobs": 2,
+  "reuse_without_new_job": true,
+  "runs": [
+    {
+      "date_from": "2025-01-02",
+      "date_to": "2025-12-31",
+      "observations": 250,
+      "document_integrity": "PASS",
+      "snapshot_match": "PASS",
+      "arithmetic": "PASS"
+    },
+    {
+      "date_from": "2026-01-01",
+      "date_to": "2026-11-06",
+      "observations": 214,
+      "document_integrity": "PASS",
+      "snapshot_match": "PASS",
+      "arithmetic": "PASS"
+    },
+    {
+      "date_from": "2026-04-08",
+      "date_to": "2026-04-14",
+      "observations": 5,
+      "document_integrity": "PASS",
+      "snapshot_match": "PASS",
+      "arithmetic": "PASS"
+    },
+    {
+      "date_from": "2026-04-14",
+      "date_to": "2026-04-22",
+      "observations": 7,
+      "document_integrity": "PASS",
+      "snapshot_match": "PASS",
+      "arithmetic": "PASS"
+    },
+    {
+      "date_from": "2026-09-24",
+      "date_to": "2026-09-30",
+      "observations": 5,
+      "document_integrity": "PASS",
+      "snapshot_match": "PASS",
+      "arithmetic": "PASS"
+    },
+    {
+      "date_from": "2026-09-30",
+      "date_to": "2026-10-08",
+      "observations": 7,
+      "document_integrity": "PASS",
+      "snapshot_match": "PASS",
+      "arithmetic": "PASS"
+    }
+  ],
+  "independent_arithmetic": {
+    "checked_at": "2026-11-08T17:01:41.393213-04:00",
+    "outcome": "PASS",
+    "metric_checks": 18,
+    "point_checks_including_overlapping_windows": 488,
+    "canonical_atlas_reads": 2,
+    "massive_requests": 0,
+    "database_writes": 0,
+    "decimal_precision": 40,
+    "absolute_tolerance": "1e-10"
+  },
+  "isolation": {
+    "outcome": "PASS",
+    "http_checks": 19,
+    "foreign_resource_responses_404": 16,
+    "own_lists_empty": 2,
+    "anonymous_case_response": 401,
+    "temporary_b_disabled": true,
+    "original_case_and_runs_unchanged": true,
+    "visual_b_test": false
+  },
+  "persistence": {
+    "server_restart": "PASS",
+    "case_and_notes_preserved": true,
+    "saved_runs_preserved": 6,
+    "ui_reopen": "PASS",
+    "windows_reboot_tested": false
+  },
+  "provider": {
+    "plan_basis": "Owner attestation: Stocks Starter active through 2026-11-09",
+    "automated_billing_plan_check": false,
+    "bounded_diagnostic_requests": 1,
+    "bounded_diagnostic_data_present": true,
+    "atlas_tier": "FREE",
+    "expected_incremental_cost_usd": 0,
+    "invoice_audited": false,
+    "rights": "Subject to applicable account, source and plan terms; no perpetual retention claim."
+  },
+  "settings": {
+    "language_round_trip": "Spanish-English-Spanish",
+    "motion_round_trip": "System-Reduced-System",
+    "original_preferences_restored": true,
+    "external_ai_calls": 0,
+    "subscriptions": "Coming soon; informational only"
+  },
+  "product_source_changes_during_ese_work": [],
+  "full_test_suites_rerun_for_documentation": false,
+  "screenshots_produced": false,
+  "public_pdf_or_zip_produced": false,
+  "market_values_in_publication": false,
+  "limitations": [
+    "2025 and 2026 remain separate datasets; no combined full-period metric was claimed.",
+    "External AI disabled; subscriptions are informational.",
+    "No causal event study, price-volume correlation indicator or definitive valuation was added.",
+    "Windows itself was not rebooted.",
+    "Browser screenshot attempt failed; visual state was checked through the actual UI accessibility tree.",
+    "Public friend PDF and ZIP were not produced after the user redirected the work to using the local app."
+  ]
+}

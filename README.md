@@ -1,5 +1,11 @@
 # Centauro Bridge
 
+## Prueba local con ESE — 8 de noviembre de 2026
+
+La instalación local completó el recorrido con una cuenta privada, dos referencias reales de ESE (**464 observaciones**) y **seis análisis guardados**. Se comprobaron 18 métricas, 488 puntos, 19 controles de aislamiento HTTP y la reapertura tras reiniciar el servidor. El [informe CB-RESEARCH-ESE-001](docs/cb-research-ese-001.md) explica acceso, almacenamiento, ajustes, evidencias y límites; el [resumen publicable](evidence/cb-research-ese-001/summary.json) excluye credenciales y datos financieros privados.
+
+Esta publicación documenta la instalación del PC; no incluye todo el desarrollo local anterior pendiente de publicar ni permite restaurar sus datos privados desde un clon. La autorización actual permite este commit/push documental. Los apartados siguientes conservan sus fechas y alcances históricos.
+
 Aplicación local para extraer datos de Massive, almacenarlos en MongoDB Atlas, verificar su procedencia, explorar sus barras y conservar investigaciones reproducibles.
 
 ## Laboratorio — CB-RP-002

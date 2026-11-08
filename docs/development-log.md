@@ -1,5 +1,11 @@
 # Registro de desarrollo
 
+## CB-RESEARCH-ESE-001 — 8 de noviembre de 2026 (Bolivia)
+
+Probada la instalación local con la cuenta solicitada y ESE: dos extracciones reales mediante la UI, 464 observaciones, expediente en revisión 4 y seis análisis guardados. Reutilización sin tercer trabajo; salida, reinicio del servidor y nueva entrada con expediente, notas y análisis conservados. Comprobación independiente de 18 métricas y 488 puntos; 19 controles HTTP de aislamiento A/B aprobados, con B deshabilitada al terminar. Configuración de idioma/movimiento restaurada; IA externa desactivada y Suscripciones Próximamente.
+
+Sin cambios en el código del producto durante ESE. Plan Massive confirmado por el propietario, no por una API de facturación; datos en Atlas y cuentas/expedientes/resultados en SQLite local. No se reinició Windows ni se obtuvieron capturas finales. El [informe](cb-research-ese-001.md) y el [resumen de evidencia](../evidence/cb-research-ese-001/summary.json) delimitan los resultados. La autorización posterior permite publicar esta documentación; credenciales, datos de mercado y cambios anteriores ajenos a este commit permanecen fuera. Las suites completas históricas no se presentan como nuevas ejecuciones.
+
 ## CB-RP-001 — 25 de octubre de 2026 (Bolivia)
 
 Gate comprobado: checkout aprobado, main/HEAD a409fa09bd30a7572801532f25f3eeabe73c67fa, cambios locales extensos conservados. Se guardaron 169 archivos previos y una copia privada de jobs antes de editar. El cuaderno real todavía no existía; Notebook/annotations era la única persistencia de investigación. Se verificó el manifiesto 6/6 del encargo.
