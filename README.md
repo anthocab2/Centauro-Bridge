@@ -1,5 +1,17 @@
 # Centauro Bridge
 
+## Project overview
+
+**Centauro Bridge is a Python application for traceable market-data ingestion and reproducible research.**
+
+**The problem:** Research data needs more than collection. It must remain identifiable, verifiable, and connected to the exact datasets and methods used in an analysis.
+
+**The approach:** The project adapts selected components from a private Python ingestion engine, Centauro Atlas Bridge. Its documented workflow covers ingestion from Massive, persistence in MongoDB Atlas, data provenance, research cases, and descriptive analysis with saved methodology and references.
+
+**What you can inspect:** [Architecture](docs/architecture.md) · [Engine provenance](docs/project-story.md) · [Research validation and limits](docs/cb-research-ese-001.md) · [Quick start](docs/quickstart.md)
+
+**Scope:** This is a research application, not a trading system. The public repository includes source code and validation documentation, but not credentials, private research data, or every component of the latest locally tested beta. The dated implementation notes below retain their original scope.
+
 ## Prueba local con ESE — 8 de noviembre de 2026
 
 La instalación local completó el recorrido con una cuenta privada, dos referencias reales de ESE (**464 observaciones**) y **seis análisis guardados**. Se comprobaron 18 métricas, 488 puntos, 19 controles de aislamiento HTTP y la reapertura tras reiniciar el servidor. El [informe CB-RESEARCH-ESE-001](docs/cb-research-ese-001.md) explica acceso, almacenamiento, ajustes, evidencias y límites; el [resumen publicable](evidence/cb-research-ese-001/summary.json) excluye credenciales y datos financieros privados.
