@@ -12,50 +12,50 @@
 
 **Scope:** This is a research application, not a trading system. The public repository includes source code and validation documentation, but not credentials, private research data, or every component of the latest locally tested beta. The dated implementation notes below retain their original scope.
 
-## Prueba local con ESE — 8 de noviembre de 2026
+## Local ESE research test — November 8, 2026
 
-La instalación local completó el recorrido con una cuenta privada, dos referencias reales de ESE (**464 observaciones**) y **seis análisis guardados**. Se comprobaron 18 métricas, 488 puntos, 19 controles de aislamiento HTTP y la reapertura tras reiniciar el servidor. El [informe CB-RESEARCH-ESE-001](docs/cb-research-ese-001.md) explica acceso, almacenamiento, ajustes, evidencias y límites; el [resumen publicable](evidence/cb-research-ese-001/summary.json) excluye credenciales y datos financieros privados.
+The local installation completed an end-to-end workflow using a private test account and two real ESCO Technologies (ESE) dataset references: **464 verified observations** and **six saved analyses**. Validation included 18 metrics, 488 derived points, 19 HTTP account-isolation checks, and successful recovery of saved analyses after a server restart. The [CB-RESEARCH-ESE-001 report](docs/cb-research-ese-001.md) documents access, persistence, evidence, and limitations. Its [publishable summary](evidence/cb-research-ese-001/summary.json) excludes credentials and private market data.
 
-Esta publicación documenta la instalación del PC; no incluye todo el desarrollo local anterior pendiente de publicar ni permite restaurar sus datos privados desde un clon. La autorización actual permite este commit/push documental. Los apartados siguientes conservan sus fechas y alcances históricos.
+This is evidence from the owner's **local PC installation**, not a public deployment or a downloadable copy of all locally developed beta features. Cloning the repository cannot restore private research state or data. Later paragraphs retain their original dates and evidence scopes.
 
-Aplicación local para extraer datos de Massive, almacenarlos en MongoDB Atlas, verificar su procedencia, explorar sus barras y conservar investigaciones reproducibles.
+The local application extracts data from Massive, stores it in MongoDB Atlas, verifies its provenance, displays market bars, and supports reproducible research cases.
 
-## Laboratorio — CB-RP-002
+## Research Laboratory — CB-RP-002
 
-El Laboratorio usa los Expedientes existentes para analizar de uno a cuatro datasets verificados. Calcula retornos observados, retorno acumulado, volatilidad muestral anualizada, drawdown y curvas base 100. Cada cálculo conserva sus referencias, metodología, fingerprint y una identidad de ejecución independiente. Los análisis guardados sobreviven al reinicio y se presentan como históricos hasta revalidarlos.
+The Laboratory uses existing research cases to analyze one to four verified datasets. It calculates observed returns, cumulative return, annualized sample volatility, drawdown, and normalized base-100 curves. Each analysis retains its data references, methodology, fingerprint, and distinct execution identity. Saved analyses survive restarts and are treated as historical until revalidated.
 
-La demo de dos series está rotulada **DATOS SINTÉTICOS** y no se guarda en expedientes reales. El AAPL real del MVP tiene una sola barra: sus métricas de evolución son **No calculable**, no cero.
+The two-series demonstration is clearly labeled **SYNTHETIC DATA** and is never saved as real-case data. The original real AAPL MVP example contains only one bar; trend-based metrics are displayed as **Not calculable**, not as zero.
 
-## Abrir en este PC
+## Opening the local application
 
-Use **Centauro Bridge** en el escritorio o `Iniciar-Centauro-Bridge.cmd`. El lanzador Windows → Ubuntu-24.04/WSL conserva la `.venv` Linux y abre http://127.0.0.1:8504/. No ejecute `uv sync` desde Windows sobre esa `.venv`.
+Use the existing **Centauro Bridge** desktop shortcut or `Iniciar-Centauro-Bridge.cmd`. The Windows → Ubuntu 24.04/WSL launcher keeps the Linux `.venv` and opens http://127.0.0.1:8504/. Do not run `uv sync` from Windows against that Linux environment.
 
-Active privadamente el perfil existente en Conexiones para consultar Atlas. Los secretos no se guardan por la UI. Tras reiniciar, los expedientes, notas y análisis siguen disponibles; una lectura nueva requiere reactivar el perfil. El estado está en `%LOCALAPPDATA%/CentauroBridge`, con `research.sqlite3` separado de `jobs.sqlite3`. No sustituya esos archivos con el ZIP de código.
+The owner must privately activate the existing profile in the Connections screen to access Atlas. Secrets are not stored through the UI. After a restart, cases, notes, and saved analyses remain accessible; a new read requires reactivating the profile. Local state is stored under `%LOCALAPPDATA%/CentauroBridge`, with `research.sqlite3` separated from `jobs.sqlite3`. Do not overwrite those files with files from a source ZIP.
 
-## Recorrido
+## Research workflow
 
-1. Mis datos: verificar, explorar registros exactos y consultar procedencia.
-2. Expedientes: crear una pregunta, guardar notas y vincular hasta cuatro datasets verificados.
-3. Abrir Laboratorio: seleccionar referencias y fechas; **Calcular análisis** hace lecturas canónicas nuevas.
-4. Revisar métricas, cantidades de observaciones, gráfico, tabla y metodología; descargar JSON/CSV.
-5. **Guardar análisis** conserva esa ejecución. El historial puede reabrirse sin perfil y exige revalidación para afirmar integridad actual.
+1. **My Data:** verify records, inspect source bars, and review provenance.
+2. **Research Cases:** formulate a question, save notes, and link up to four verified datasets.
+3. **Laboratory:** choose references and dates; calculating an analysis performs fresh canonical reads.
+4. Review metrics, observation counts, charts, tables, and methodology; export JSON/CSV.
+5. **Save Analysis:** preserve a specific run. History can be reopened without an active data profile, but needs revalidation before claiming current integrity.
 
-## Validación observada
+## Recorded validation
 
-**319 pruebas aprobadas y 6 omitidas**, suite completa WSL/CPython 3.11.16. Ruff y formato sobre los diez Python de CB-RP-002 aprobados. Los controles globales conservan deuda de entregas anteriores; véase [validación — local reference](docs/holberton-local-references.md#l019).
+The CB-RP-002 public baseline recorded **319 passed and 6 skipped** Python tests under WSL/CPython 3.11.16. Ruff and formatting checks passed for the ten Python files in that delivery. The global lint/format checks retained earlier issues; see the [validation reference](docs/holberton-local-references.md#l019). These are dated test records, not fresh checks made for this README change.
 
-Lectura autenticada real de AAPL y guardado mediante el servicio del producto, seguidos de reinicio Windows→WSL: análisis recuperado exactamente; casos, referencias, anotaciones y dos jobs conservados. No se creó otra extracción. La reapertura gráfica final y las capturas escritorio/móvil del nuevo Laboratorio permanecen pendientes por falta de una superficie de navegador controlable; no se declaran aprobadas.
+An authenticated real AAPL read and saved analysis were recovered exactly after restarting the local service; cases, references, annotations, and two jobs were preserved without creating another extraction. Final visual browser validation and new desktop/mobile screenshots of that Laboratory release were pending and are **not claimed as passed**.
 
-## Documentación
+## Documentation
 
-- [Guía](docs/user-guide.md), [inicio rápido](docs/quickstart.md), [Demo Day](docs/demo-day.md).
-- [Laboratorio: contratos y metodología](docs/laboratorio.md), [Expedientes](docs/expedientes.md).
-- [Arquitectura](docs/architecture.md), [validación — local reference](docs/holberton-local-references.md#l019), [registro de desarrollo — local reference](docs/holberton-local-references.md#l015).
-- Las ediciones anteriores completas están en `docs/history/` y conservan su atribución histórica.
+- [User guide](docs/user-guide.md), [quick start](docs/quickstart.md), and [Demo Day guide](docs/demo-day.md).
+- [Laboratory methodology](docs/laboratorio.md), [research cases](docs/expedientes.md), and [architecture](docs/architecture.md).
+- [Validation — local reference](docs/holberton-local-references.md#l019) and [development record — local reference](docs/holberton-local-references.md#l015).
+- Complete earlier versions are retained in `docs/history/` with their original historical context.
 
-## Alcance
+## Scope and safety
 
-Sin trading, broker, servicios pagos, dependencia de Pegazu ni cambios en su estado. Se conserva el motor de extracción, el lector canónico y la configuración. El ZIP excluye credenciales, SQLite privados, `.git`, `.venv` y cachés. La autorización posterior del usuario permite publicar en el repositorio Centauro-Bridge; reemplaza la restricción previa de no commit/push para esta publicación.
+No trading, brokerage operations, paid service, or runtime dependency on PEGazu. The original extraction engine, canonical reader, and configuration remain separate. Source distributions exclude credentials, private SQLite files, `.git`, `.venv`, and caches. The owner later authorized publication to this repository; that authorization superseded earlier no-push restrictions for the specific published materials.
 
 ## Holberton School — Final Portfolio Project
 
@@ -108,13 +108,14 @@ See the [publication scope](docs/holberton-publication.md). The beta application
 code remains local, and Stage 5 Task 3 remains PENDING.
 
 
-## Beta privada: CB-WEB-002B
+## Private local beta — CB-WEB-002B
 
-La beta incluye Actividad de solo lectura con permisos de trabajo independientes de los datasets. No asigna historial al iniciar sesión ni controla extracciones. Estado: implementado y validado con cuentas sintéticas; autorización histórica real y G6 pendientes.
+The beta includes a read-only Activity screen with permissions for jobs that are separate from dataset permissions. Logging in does not reassign job history or control extractions. It was implemented and tested with synthetic accounts; historical ownership authorization and gate G6 remained pending.
 
-Documentación actual: [informe — local reference](docs/holberton-local-references.md#l011), [API — local reference](docs/holberton-local-references.md#l010), [uso y migración — local reference](docs/holberton-local-references.md#l013), [privacidad y persistencia — local reference](docs/holberton-local-references.md#l012), [validación — local reference](docs/holberton-local-references.md#l014).
-
+Local-only documentation: [report](docs/holberton-local-references.md#l011), [API](docs/holberton-local-references.md#l010), [usage and migration](docs/holberton-local-references.md#l013), [privacy and persistence](docs/holberton-local-references.md#l012), and [validation](docs/holberton-local-references.md#l014).
 
 ## CB-PLAN-001 + CB-AI-001
 
-Suscripciones muestra Próximamente, sin cobros. El expediente guardado incorpora un asistente contextual y vista previa local con evidencia/cálculos Python. La IA externa queda apagada por defecto y pendiente de presupuesto/credencial/evaluación; no se simula en el producto. [Uso y arquitectura — local reference](docs/holberton-local-references.md#l001), [privacidad y límites — local reference](docs/holberton-local-references.md#l002), [validación — local reference](docs/holberton-local-references.md#l003), [suscripciones — local reference](docs/holberton-local-references.md#l018). El lanzador Windows existente sirve la beta en 8530. Sin nueva asignación histórica.
+The Subscriptions screen says **Coming Soon** and does not process payments. A saved research case includes a contextual assistant panel and a local preview backed by Python evidence and calculations. External AI remains **disabled by default**, pending a separate budget, credentials, and evaluation; the product does not simulate a live external AI response.
+
+Local-only documentation: [usage and architecture](docs/holberton-local-references.md#l001), [privacy and limitations](docs/holberton-local-references.md#l002), [validation](docs/holberton-local-references.md#l003), and [subscriptions](docs/holberton-local-references.md#l018). The existing Windows launcher serves the local beta on port 8530. No historical job reassignment was introduced.
