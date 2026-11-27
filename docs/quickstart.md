@@ -1,5 +1,11 @@
 # Inicio rápido — Centauro Bridge
 
+> **Historical local setup:** these notes refer to the owner's installation,
+> credentials, and saved state; they are not onboarding for a clean clone.
+> The CB-RP-001 paragraph records the Laboratory as pending at that milestone;
+> the later CB-RP-002 section supersedes that status. For the public synthetic
+> example and current verification limits, see the [demo review](portfolio-demo-proposal.md).
+
 1. Abra el acceso **Centauro Bridge** del escritorio. Dirección: `http://127.0.0.1:8504/`.
 2. En **Conexiones**, active privadamente el perfil `mvp / atlas-mvp / centauro_bridge_mvp`, con las credenciales existentes. El plan declarado es `unknown`.
 3. Entre en **Mis datos**. Los dos trabajos existentes aparecen como un conjunto AAPL del 23/10/2026.

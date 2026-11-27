@@ -1,5 +1,11 @@
 # Demo Day — Centauro Bridge
 
+> **Historical local demonstration:** real-data steps depend on the owner's
+> private installation and state. Earlier CB-RP-001 statements about a pending
+> Laboratory precede the CB-RP-002 implementation recorded below; test totals
+> belong to their original milestones. For a proposed safe public walkthrough,
+> see the [demo review](portfolio-demo-proposal.md). No new recording is claimed.
+
 ## Qué resuelve
 
 Centauro Bridge convierte un extractor de datos de mercado en una herramienta local que permite configurar origen y destino, ejecutar trabajos identificables, verificar lo almacenado, explorar sus barras y reutilizar una extracción existente. Su utilidad para investigación está en conservar la procedencia y hacer comprobable el recorrido de los datos.
