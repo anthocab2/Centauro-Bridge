@@ -2,7 +2,7 @@
 
 A Python application for traceable market-data workflows and reproducible research.
 
-**[Try the interactive web demo (English)](https://centauro-bridge-demo-completa.lightsong38.chatgpt.site)** — an illustrative walkthrough using synthetic data, simulated connections and simulated extractions. It is separate from the public Python/Streamlit application and its real backend.
+**[Try the interactive web demo](https://centauro-bridge-demo-interactiva.anthonycaban1010.chatgpt.site/)** — an illustrative walkthrough using synthetic data, simulated connections and simulated extractions. It is separate from the public Python/Streamlit application and its real backend.
 
 ## Problem
 
