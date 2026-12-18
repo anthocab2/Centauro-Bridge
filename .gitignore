@@ -10,3 +10,4 @@ __pycache__/
 *.sqlite*
 profiles/*.local.toml
 dist/
+.portfolio-demo-state/
