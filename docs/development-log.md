@@ -148,7 +148,7 @@ Comprobación visual: nuevos detalles y ayuda visibles; 20 captions con opacidad
 
 Se conserva como **evidencia externa de la entrega UI anterior**: Linux, CPython 3.11.17, `pytest -q -ra` con **194 aprobadas y 6 omitidas**, `ruff check .` aprobado y arranque/revisión con datos de demostración. Los 131 tests Linux de la corrección son otro antecedente separado. Las seis integraciones heredadas, zoom nativo 200 % y volumen/carga permanecen pendientes.
 
-Documentos completos: [cierre real](real-integration-validation.md), [JSON](real-integration-evidence.json), [revisión de conexión pendiente](connection-support.md), [inicio](quickstart.md), [uso](user-guide.md), [Demo Day](demo-day.md). Evidencia Windows en `docs/evidence/hbt-cen-003b/windows/`. Sin commit ni push.
+Documentos de aquella entrega: `real-integration-validation.md` y `real-integration-evidence.json` (no presentes en esta copia pública); [revisión de conexión pendiente](connection-support.md), [inicio](quickstart.md), [uso](user-guide.md), [Demo Day](demo-day.md). Evidencia Windows en `docs/evidence/hbt-cen-003b/windows/`. Sin commit ni push.
 
 ## Laboratorio — CB-RP-002
 

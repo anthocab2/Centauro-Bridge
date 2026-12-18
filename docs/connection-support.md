@@ -20,6 +20,6 @@ Atlas Free no ofrece descarga de logs de DB ni Database Access History. No se so
 
 ## Evidencia adjunta
 
-`evidence/hbt-cen-003b/windows/`: diagnósticos de los trabajos, comparación TLS Python/Schannel, `hello`, `whatsmyuri` sanitizado y entorno. El informe completo está en [real-integration-validation.md](real-integration-validation.md).
+`evidence/hbt-cen-003b/windows/`: diagnósticos de los trabajos, comparación TLS Python/Schannel, `hello`, `whatsmyuri` sanitizado y entorno. El informe completo de aquella entrega se identifica como `real-integration-validation.md`; ese archivo no está presente en esta copia pública.
 
 Referencias primarias consultadas: [solución de problemas Atlas](https://www.mongodb.com/docs/atlas/troubleshoot-connection/), [whatsmyuri](https://www.mongodb.com/docs/manual/reference/command/whatsmyuri/) y [límites Free](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/). Su contenido general no identifica por sí solo la causa de esta instalación.
